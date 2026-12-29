@@ -1,0 +1,7 @@
+<Project>
+  <!-- Build output stays in the git-ignored bin folder of the repository. -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)../bin/desktop/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)../bin/desktop/$(MSBuildProjectName)/</BaseOutputPath>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs the tests in the tests folder on the Mac and Linux build, without a screen. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>side-compare-tests</AssemblyName>
+    <RootNamespace>SideCompare</RootNamespace>
+    <StartupObject>SideCompare.Tests.Runner</StartupObject>
+    <Version>1.0.0</Version>
+    <Company>Side-Compare</Company>
+    <Product>Side-Compare</Product>
+    <Copyright>MIT licence</Copyright>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Registry calls are never reached outside Windows. ProcessorArchitecture and the settings-key overloads are old but still work. -->
+    <NoWarn>CA1416;SYSLIB0037;CA2022;CS0649</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <DebugType>none</DebugType>
+    <DefineConstants>$(DefineConstants);DESKTOP</DefineConstants>
+    <SelfContained Condition="'$(RuntimeIdentifier)' != ''">true</SelfContained>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="System" />
+    <Using Include="System.Collections.Generic" />
+    <Using Include="System.IO" />
+    <Using Include="System.Linq" />
+    <Compile Include="*.cs;../*.cs;../Compat/*.cs;../../tests/*.cs" />
+    <Compile Include="../../src/**/*.cs" Exclude="../../src/Windows/**;../../src/AssemblyInfo.cs" LinkBase="src" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="BitMiracle.LibTiff.NET" Version="2.4.660" />
+    <PackageReference Include="z440.atl.core" Version="8.2.0" />
+  </ItemGroup>
+</Project>
